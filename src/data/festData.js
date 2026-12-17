@@ -1,0 +1,428 @@
+export const FEST_INFO = {
+  name: 'NEXORA',
+  subtitle: 'Industrial Electronics Conclave',
+  tagline: 'Connecting Ideas. Engineering Tomorrow.',
+  organizer: 'IEEE Student Branch — NIT Calicut',
+  society: 'IEEE Industrial Electronics Society (IES)',
+  location: 'NIT Calicut, Kerala, India',
+  coordinates: '11.3216° N, 75.9336° E',
+  status: 'DRAFT EVENT SCHEME // REV 0.1',
+  daysCount: 3,
+  workshopsCount: 4,
+  techTracksCount: 5,
+};
+
+export const DRAFT_DAYS = [
+  {
+    day: 'DAY 01',
+    id: 'day-1',
+    title: 'Learn and Discover',
+    theme: 'Industrial Electronics for the Future',
+    accent: 'cyan',
+    pinCode: 'PIN_D1 // VCC_IN',
+    summary:
+      'Foundational insights into next-generation industrial automation, cyber-physical systems, and real-world factory floor exposure.',
+    items: [
+      {
+        code: 'D1-01',
+        title: 'Industry Keynote Address',
+        category: 'Lectures',
+        route: '/lectures',
+        desc: 'Opening vision talk by senior industrial electronics leaders on smart factories and power-electronic transformation.',
+      },
+      {
+        code: 'D1-02',
+        title: 'IEEE IES Distinguished Lecturer Session',
+        category: 'Lectures',
+        route: '/lectures',
+        desc: 'Flagship global expert lecture under the IEEE Industrial Electronics Society Distinguished Lecturer Programme.',
+      },
+      {
+        code: 'D1-03',
+        title: 'IEEE Membership Awareness Programme',
+        category: 'Community',
+        route: '/lectures',
+        desc: 'Discover IEEE IES global networks, research grants, student travel support, and technical chapter pathways.',
+      },
+      {
+        code: 'D1-04',
+        title: 'Technical Sessions: Automation, Smart Mfg, Robotics, CPS & Power Electronics',
+        category: 'Lectures',
+        route: '/lectures',
+        desc: 'Deep-dive technical talks covering Industrial Automation, Smart Manufacturing, Robotics, Cyber-Physical Systems, and Power Electronics.',
+      },
+      {
+        code: 'D1-05',
+        title: 'Industrial Visit',
+        category: 'Field Exposure',
+        route: '/lectures',
+        desc: 'Guided technical tour to an operational industrial facility to witness PLC/SCADA loops, drives, and instrumentation in action.',
+      },
+    ],
+  },
+  {
+    day: 'DAY 02',
+    id: 'day-2',
+    title: 'Build and Innovate',
+    theme: 'Hands-on Industrial Intelligence',
+    accent: 'amber',
+    pinCode: 'PIN_D2 // CLK_BUILD',
+    summary:
+      'Full-throttle hardware prototyping, four parallel hands-on workshops, industrial hackathon, prototype expo, and networking.',
+    items: [
+      {
+        code: 'D2-01',
+        title: 'Four Parallel Hands-on Workshops',
+        category: 'Workshops',
+        route: '/workshops',
+        desc: 'PLC & Automation, Industrial IoT & Edge Computing, Embedded Systems, and AI for Predictive Maintenance.',
+      },
+      {
+        code: 'D2-02',
+        title: 'Industrial Electronics Hackathon',
+        category: 'Hackathon',
+        route: '/hackathon',
+        desc: 'Intensive engineering sprint tackling real industrial telemetry, control, and hardware-software co-design challenges.',
+      },
+      {
+        code: 'D2-03',
+        title: 'Student Innovation and Prototype Expo',
+        category: 'Expo',
+        route: '/hackathon',
+        desc: 'Showcase working hardware rigs, PCBs, robotic actuators, and smart industrial prototypes to industry jury & peers.',
+      },
+      {
+        code: 'D2-04',
+        title: 'Expert Mentoring and Career Guidance',
+        category: 'Mentoring',
+        route: '/hackathon',
+        desc: '1-on-1 architecture reviews, hardware portfolio feedback, and career roadmaps with practicing engineers & researchers.',
+      },
+      {
+        code: 'D2-05',
+        title: 'Gala Dinner and Networking Evening',
+        category: 'Networking',
+        route: '/hackathon',
+        desc: 'An evening connecting participants, keynote speakers, faculty, and industry delegates over dinner.',
+      },
+    ],
+  },
+  {
+    day: 'DAY 03',
+    id: 'day-3',
+    title: 'Lead and Grow',
+    theme: 'Building the Future IEEE Community',
+    accent: 'emerald',
+    pinCode: 'PIN_D3 // BUS_SYNC',
+    summary:
+      'Strengthening industry–academia bridges, student branch leadership, IEEE IES SBC growth, and celebrating top innovators.',
+    items: [
+      {
+        code: 'D3-01',
+        title: 'Industry–Academia Interaction Forum',
+        category: 'Forums',
+        route: '/lectures',
+        desc: 'Panel & roundtable aligning engineering curricula, lab R&D, and student projects with industrial electronics needs.',
+      },
+      {
+        code: 'D3-02',
+        title: 'Student Leadership Development Forum',
+        category: 'Forums',
+        route: '/lectures',
+        desc: 'Interactive leadership workshop equipping student volunteers to drive high-impact technical initiatives.',
+      },
+      {
+        code: 'D3-03',
+        title: 'IEEE IES SBC Best Practices & Experience Sharing',
+        category: 'IEEE IES',
+        route: '/lectures',
+        desc: 'Peer exchange among IEEE IES Student Branch Chapters on flagship events, hardware labs, and member engagement.',
+      },
+      {
+        code: 'D3-04',
+        title: 'Membership Development & SBC Revival Action Planning',
+        category: 'IEEE IES',
+        route: '/lectures',
+        desc: 'Actionable blueprint session for launching, reviving, and sustaining vibrant IES Student Branch Chapters.',
+      },
+      {
+        code: 'D3-05',
+        title: 'Awards, Recognition and Valedictory Session',
+        category: 'Ceremony',
+        route: '/lectures',
+        desc: 'Felicitating Hackathon champions, Expo innovators, outstanding volunteers, and closing the conclave.',
+      },
+    ],
+  },
+];
+
+export const LECTURES_AND_FORUMS = [
+  {
+    id: 'LEC-01',
+    day: 'Day 1',
+    dayTheme: 'Learn and Discover',
+    category: 'Keynotes & DL',
+    title: 'Industry Keynote Address',
+    tag: 'KEYNOTE // MAIN AUDITORIUM',
+    speakerStatus: 'Industry Executive (TBA)',
+    description:
+      'Setting the technical trajectory for NEXORA: how next-generation power converters, industrial drives, and intelligent sensing are reshaping modern manufacturing and sustainable energy infrastructure.',
+    topics: ['Industrial Electronics Roadmap', 'Smart Grid & Drives', 'Industry 5.0 Readiness'],
+    accent: 'cyan',
+  },
+  {
+    id: 'LEC-02',
+    day: 'Day 1',
+    dayTheme: 'Learn and Discover',
+    category: 'Keynotes & DL',
+    title: 'IEEE IES Distinguished Lecturer Session',
+    tag: 'DISTINGUISHED LECTURER',
+    speakerStatus: 'IEEE IES Distinguished Lecturer (TBA)',
+    description:
+      'An authoritative research-to-industry masterclass delivered by an IEEE Industrial Electronics Society Distinguished Lecturer, bridging cutting-edge academic breakthroughs with deployable industrial systems.',
+    topics: ['IEEE IES Research Frontier', 'High-Reliability Control', 'Real-Time Signal Processing'],
+    accent: 'cyan',
+  },
+  {
+    id: 'LEC-03',
+    day: 'Day 1',
+    dayTheme: 'Learn and Discover',
+    category: 'Technical Sessions',
+    title: 'Technical Sessions: Core Industrial Electronics Domains',
+    tag: '5 PARALLEL / CURATED MODULES',
+    speakerStatus: 'Domain Specialists & Researchers',
+    description:
+      'Focused technical talks across five pillars of modern industrial electronics—designed for deep engineering takeaways from component physics to plant-level orchestration.',
+    topics: [
+      'Industrial Automation',
+      'Smart Manufacturing',
+      'Robotics',
+      'Cyber-Physical Systems',
+      'Power Electronics',
+    ],
+    accent: 'amber',
+  },
+  {
+    id: 'LEC-04',
+    day: 'Day 1',
+    dayTheme: 'Learn and Discover',
+    category: 'Community & Field',
+    title: 'IEEE Membership Awareness Programme',
+    tag: 'IEEE SB NITC // ONBOARDING',
+    speakerStatus: 'IEEE SB NIT Calicut & IES ExCom',
+    description:
+      'Explore how IEEE and the Industrial Electronics Society empower student engineers with IEEE Xplore access, technical paper grants, hackathons, and global chapter networking.',
+    topics: ['IEEE & IES Benefits', 'Scholarships & Travel Grants', 'Student Chapter Pathways'],
+    accent: 'emerald',
+  },
+  {
+    id: 'LEC-05',
+    day: 'Day 1',
+    dayTheme: 'Learn and Discover',
+    category: 'Community & Field',
+    title: 'Industrial Visit',
+    tag: 'FIELD EXPOSURE // ON-SITE',
+    speakerStatus: 'Partner Industrial Facility',
+    description:
+      'Step off campus into a live industrial environment to observe automated assembly lines, PLC control cabinets, high-power drives, and quality instrumentation firsthand.',
+    topics: ['Plant Automation Tour', 'Control Panel Inspection', 'Safety & Instrumentation'],
+    accent: 'cyan',
+  },
+  {
+    id: 'FRM-01',
+    day: 'Day 3',
+    dayTheme: 'Lead and Grow',
+    category: 'Forums & IEEE',
+    title: 'Industry–Academia Interaction Forum',
+    tag: 'PANEL & ROUNDTABLE',
+    speakerStatus: 'Industry Leaders & NITC Faculty',
+    description:
+      'Bridging the gap between university laboratories and industrial R&D floors—discussing collaborative testbeds, internship pipelines, and industry-ready hardware skills.',
+    topics: ['Joint R&D Testbeds', 'Curriculum Alignment', 'Hardware Talent Pipelines'],
+    accent: 'amber',
+  },
+  {
+    id: 'FRM-02',
+    day: 'Day 3',
+    dayTheme: 'Lead and Grow',
+    category: 'Forums & IEEE',
+    title: 'Student Leadership Development Forum',
+    tag: 'LEADERSHIP TRACK',
+    speakerStatus: 'IEEE Section & SB Mentors',
+    description:
+      'Developing resilient technical leaders capable of organizing large-scale conclaves, managing multidisciplinary engineering teams, and scaling student-led hardware labs.',
+    topics: ['Technical Team Ops', 'Event Architecture', 'Community Governance'],
+    accent: 'emerald',
+  },
+  {
+    id: 'FRM-03',
+    day: 'Day 3',
+    dayTheme: 'Lead and Grow',
+    category: 'Forums & IEEE',
+    title: 'IEEE IES SBC Best Practices & Experience Sharing',
+    tag: 'CHAPTER EXCHANGE',
+    speakerStatus: 'Visiting & Host IES SBC Chairs',
+    description:
+      'Student Branch Chapters share proven playbooks for hosting hardware workshops, attracting industry sponsorships, and publishing undergraduate IEEE IES papers.',
+    topics: ['SBC Case Studies', 'Workshop Playbooks', 'Chapter Collaborations'],
+    accent: 'cyan',
+  },
+  {
+    id: 'FRM-04',
+    day: 'Day 3',
+    dayTheme: 'Lead and Grow',
+    category: 'Forums & IEEE',
+    title: 'Membership Development & SBC Revival Action Planning',
+    tag: 'ACTION WORKSHOP',
+    speakerStatus: 'IEEE Membership Dev Team',
+    description:
+      'Collaborative planning sprint to build concrete 12-month roadmaps for growing IES memberships and energizing dormant Student Branch Chapters across the region.',
+    topics: ['Retention Strategy', 'SBC Revival Kit', '12-Month Milestones'],
+    accent: 'emerald',
+  },
+  {
+    id: 'FRM-05',
+    day: 'Day 3',
+    dayTheme: 'Lead and Grow',
+    category: 'Keynotes & DL',
+    title: 'Awards, Recognition and Valedictory Session',
+    tag: 'CLOSING CEREMONY',
+    speakerStatus: 'Conclave Chairs & Dignitaries',
+    description:
+      'Honoring Hackathon winners, Prototype Expo standout teams, and IEEE IES contributors as NEXORA concludes with key takeaways and future collaborations.',
+    topics: ['Hackathon & Expo Awards', 'Volunteer Felicitation', 'Closing Address'],
+    accent: 'amber',
+  },
+];
+
+export const WORKSHOPS = [
+  {
+    id: 'WK-01',
+    icPackage: 'DIP-16 // AUTOMATION',
+    title: 'Industrial Automation and PLC Programming',
+    subtitle: 'Ladder Logic, HMI & Real-Time Actuator Loops',
+    level: 'Beginner – Intermediate',
+    day: 'Day 2 • Parallel Track A',
+    voltageSpec: '24V DC LOGIC',
+    accent: 'cyan',
+    description:
+      'Build deterministic industrial control sequences from scratch. Configure digital/analog I/O, implement ladder logic timers and interlocks, and interface sensors with industrial HMI dashboards.',
+    hardwareStack: ['PLC Trainer Kits', 'Ladder Logic / FBD', 'Modbus RTU', 'Proximity & Limit Sensors'],
+    outcomes: [
+      'Design interlocking conveyor & sorting state machines',
+      'Interface industrial 24V sensors and relay actuators safely',
+      'Troubleshoot PLC scan cycles and fault diagnostics',
+    ],
+  },
+  {
+    id: 'WK-02',
+    icPackage: 'QFN-32 // IIOT-EDGE',
+    title: 'Industrial IoT and Edge Computing',
+    subtitle: 'Sensor Telemetry, MQTT Brokers & Local Edge Processing',
+    level: 'Intermediate',
+    day: 'Day 2 • Parallel Track B',
+    voltageSpec: '3.3V / RS-485',
+    accent: 'amber',
+    description:
+      'Connect factory floor instrumentation to resilient edge gateways. Acquire noisy industrial sensor data, filter streams locally at the edge, and publish structured telemetry via MQTT/OPC-UA.',
+    hardwareStack: ['ESP32 / Edge Gateway', 'RS-485 / Modbus', 'MQTT / Time-Series DB', 'Edge Filtering'],
+    outcomes: [
+      'Bridge wired industrial sensors to wireless edge nodes',
+      'Implement local anomaly thresholds with zero cloud latency',
+      'Build a live factory telemetry dashboard',
+    ],
+  },
+  {
+    id: 'WK-03',
+    icPackage: 'LQFP-48 // EMBEDDED',
+    title: 'Embedded Systems',
+    subtitle: 'Bare-Metal Firmware, Timers, Interrupts & Real-Time Control',
+    level: 'Beginner – Intermediate',
+    day: 'Day 2 • Parallel Track C',
+    voltageSpec: '3.3V / PWM-BUS',
+    accent: 'emerald',
+    description:
+      'Master microcontroller internals for precision electronics. Work directly with hardware timers, PWM generation for motor/power stages, ADC DMA sampling, and deterministic interrupt routines.',
+    hardwareStack: ['ARM Cortex-M / Dev Boards', 'PWM & ADC DMA', 'UART / SPI / I2C', 'Logic Analyzer'],
+    outcomes: [
+      'Write deterministic ISR-driven firmware without blocking delays',
+      'Generate complementary PWM signals for power & motor control',
+      'Debug live bus protocols using a digital logic analyzer',
+    ],
+  },
+  {
+    id: 'WK-04',
+    icPackage: 'BGA-64 // EDGE-AI',
+    title: 'AI for Industrial Monitoring and Predictive Maintenance',
+    subtitle: 'Vibration FFT, Fault Classification & TinyML Deployment',
+    level: 'Intermediate – Advanced',
+    day: 'Day 2 • Parallel Track D',
+    voltageSpec: 'DSP / TINYML',
+    accent: 'cyan',
+    description:
+      'Turn raw motor current and vibration waveforms into early fault warnings. Extract frequency-domain signatures, train compact fault-classification models, and deploy TinyML inference on edge hardware.',
+    hardwareStack: ['IMU / Vibration Sensors', 'FFT Feature Extraction', 'TinyML / Edge Impulse', 'Anomaly Scoring'],
+    outcomes: [
+      'Capture & label healthy vs. faulty rotating-machine signatures',
+      'Train lightweight models optimized for constrained MCUs',
+      'Run real-time predictive maintenance alerts at the edge',
+    ],
+  },
+];
+
+export const HACKATHON_TRACKS = [
+  {
+    id: 'TRK-01',
+    name: 'Smart Factory & PLC Automation',
+    focus: 'Closed-loop manufacturing, safety interlocks, energy-aware conveyor & robotic cell orchestration.',
+    signalMetric: 92,
+  },
+  {
+    id: 'TRK-02',
+    name: 'Power Electronics & Clean Drives',
+    focus: 'High-efficiency DC-DC converters, smart microgrid switching, BLDC/PMSM motor control & protection.',
+    signalMetric: 88,
+  },
+  {
+    id: 'TRK-03',
+    name: 'IIoT, Edge AI & Predictive Health',
+    focus: 'Low-latency vibration/thermal fault detection, resilient RS-485 telemetry & digital twin alerts.',
+    signalMetric: 95,
+  },
+  {
+    id: 'TRK-04',
+    name: 'Cyber-Physical & Industrial Robotics',
+    focus: 'Autonomous inspection rovers, precision grippers, sensor fusion & human-safe cobot interfaces.',
+    signalMetric: 90,
+  },
+];
+
+export const DAY2_EXTRA_BLOCKS = [
+  {
+    id: 'EXP-01',
+    title: 'Student Innovation and Prototype Expo',
+    badge: 'HARDWARE SHOWCASE',
+    accent: 'cyan',
+    description:
+      'Present working prototypes, custom PCBs, robotics rigs, and embedded instrumentation directly to visiting industry engineers, IEEE IES leaders, and fellow innovators.',
+    highlights: ['Live Hardware Booths', 'Industry Jury Walkthrough', 'Best Prototype Recognition'],
+  },
+  {
+    id: 'MNT-01',
+    title: 'Expert Mentoring and Career Guidance',
+    badge: '1-ON-1 CLINIC',
+    accent: 'emerald',
+    description:
+      'Dedicated mentoring desks where students receive architecture feedback on their projects alongside candid career guidance on core electronics, firmware, R&D, and higher studies.',
+    highlights: ['Schematic & Firmware Reviews', 'Core Industry Career Paths', 'IEEE Research Mentoring'],
+  },
+  {
+    id: 'GAL-01',
+    title: 'Gala Dinner and Networking Evening',
+    badge: 'EVENING CONNECT',
+    accent: 'amber',
+    description:
+      'Unwind after an intense Day 2 of building. Connect informally with keynote speakers, IEEE IES Distinguished Lecturers, industry delegates, faculty, and student peers.',
+    highlights: ['Speakers & Industry Delegates', 'Cross-Campus Networking', 'Hosted Conclave Dinner'],
+  },
+];
