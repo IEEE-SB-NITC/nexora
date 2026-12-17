@@ -5,6 +5,7 @@ import DecryptedText from '../components/reactbits/DecryptedText';
 import {
   ICChipCard,
   LedIndicator,
+  PCBImageFrame,
   PCBTraceDivider,
 } from '../components/electronics/PCBComponents';
 import { LECTURES_AND_FORUMS } from '../data/festData';
@@ -18,11 +19,41 @@ const CATEGORIES = [
 ];
 
 const TECH_PILLARS = [
-  { code: 'TS-01', name: 'Industrial Automation', spec: 'PLC / SCADA / Motion Control' },
-  { code: 'TS-02', name: 'Smart Manufacturing', spec: 'Digital Twins / Industry 4.0' },
-  { code: 'TS-03', name: 'Robotics', spec: 'Cobots / Actuation / Kinematics' },
-  { code: 'TS-04', name: 'Cyber-Physical Systems', spec: 'Real-Time Feedback Loops' },
-  { code: 'TS-05', name: 'Power Electronics', spec: 'Converters / Drives / Microgrids' },
+  {
+    code: 'TS-01',
+    name: 'Industrial Automation',
+    spec: 'PLC / SCADA / Motion',
+    image: '/images/plc-automation.jpg',
+    imageAlt: 'Industrial electrical control panel switchgear',
+  },
+  {
+    code: 'TS-02',
+    name: 'Smart Manufacturing',
+    spec: 'Industry 4.0 / Twins',
+    image: '/images/smart-manufacturing.jpg',
+    imageAlt: 'Automated smart manufacturing production line',
+  },
+  {
+    code: 'TS-03',
+    name: 'Robotics',
+    spec: 'Cobots / Actuators',
+    image: '/images/industrial-robot.jpg',
+    imageAlt: 'Industrial robotic arm',
+  },
+  {
+    code: 'TS-04',
+    name: 'Cyber-Physical Systems',
+    spec: 'Edge Feedback Loops',
+    image: '/images/iiot-edge.jpg',
+    imageAlt: 'Edge computing servers and data network',
+  },
+  {
+    code: 'TS-05',
+    name: 'Power Electronics',
+    spec: 'Converters / Drives',
+    image: '/images/oscilloscope-power.jpg',
+    imageAlt: 'Oscilloscope measuring power waveforms',
+  },
 ];
 
 export default function LecturesPage() {
@@ -34,10 +65,10 @@ export default function LecturesPage() {
       : LECTURES_AND_FORUMS.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       {/* Page Header */}
-      <div className="border-b border-[#1C2A3E] pb-8">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <div className="border-b border-[#1C2A3E] pb-7">
+        <div className="flex flex-wrap items-center gap-2">
           <LedIndicator label="DAY 1 & DAY 3 // LECTURE BUS" color="cyan" />
           <LedIndicator label="DRAFT SCHEME" color="amber" pulse={false} />
         </div>
@@ -45,15 +76,13 @@ export default function LecturesPage() {
         <h1 className="mt-4 font-display text-3xl font-bold tracking-wide text-[#E6F1FF] sm:text-5xl">
           <DecryptedText text="Lectures, Technical Sessions & Forums" />
         </h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#9FB3CC] sm:text-base">
-          From the <span className="text-[#E6F1FF] font-medium">Day 1: Learn and Discover</span>{' '}
-          keynotes, IEEE IES Distinguished Lecturer Session, and 5 core technical domains to the{' '}
-          <span className="text-[#E6F1FF] font-medium">Day 3: Lead and Grow</span>{' '}
-          industry–academia forums, IEEE IES SBC exchange, and valedictory awards.
+        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#9FB3CC] sm:text-base">
+          Keynotes, IEEE IES Distinguished Lecturer insights, 5 technical domains, industrial
+          visits, and Day 3 community leadership forums.
         </p>
       </div>
 
-      {/* 5 Technical Session Domain Pins */}
+      {/* 5 Technical Session Domain Visual Cards */}
       <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
           <span className="font-mono-tech text-xs uppercase tracking-widest text-[#FFB020]">
@@ -61,17 +90,27 @@ export default function LecturesPage() {
           </span>
           <span className="font-mono-tech text-[11px] text-[#6E86A3]">5 CORE DOMAINS</span>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
           {TECH_PILLARS.map((pillar) => (
             <div
               key={pillar.code}
-              className="ic-chamfer-sm border border-[#1C2A3E] bg-[#0B121D] p-3.5 transition-colors hover:border-[#00E5FF]/45"
+              className="group overflow-hidden rounded-xl border border-[#1C2A3E] bg-[#0B121D] transition-colors hover:border-[#00E5FF]/45"
             >
-              <div className="font-mono-tech text-[10px] text-[#00E5FF]">{pillar.code}</div>
-              <div className="mt-1 font-display text-sm font-bold text-[#E6F1FF]">
-                {pillar.name}
+              <PCBImageFrame
+                src={pillar.image}
+                alt={pillar.imageAlt}
+                camLabel={pillar.code}
+                aspectClass="aspect-[16/10]"
+                className="rounded-none border-0 border-b border-[#1C2A3E]"
+              />
+              <div className="p-3">
+                <div className="font-display text-sm font-bold text-[#E6F1FF] group-hover:text-[#00E5FF] transition-colors">
+                  {pillar.name}
+                </div>
+                <div className="mt-0.5 font-mono-tech text-[10px] text-[#7A92B0]">
+                  {pillar.spec}
+                </div>
               </div>
-              <div className="mt-1 font-mono-tech text-[10px] text-[#7A92B0]">{pillar.spec}</div>
             </div>
           ))}
         </div>
@@ -115,51 +154,47 @@ export default function LecturesPage() {
                     : Users;
 
           return (
-            <ICChipCard key={item.id} code={`${item.id} // ${item.day.toUpperCase()}`} accent={item.accent}>
-              <div className="flex flex-col justify-between h-full">
+            <ICChipCard
+              key={item.id}
+              code={`${item.id} // ${item.day.toUpperCase()}`}
+              accent={item.accent}
+              image={item.image}
+              imageAlt={item.imageAlt}
+              camLabel={item.tag}
+            >
+              <div className="flex h-full flex-col justify-between">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#8FA8C8]">
-                      {item.tag}
-                    </span>
-                    <span className="rounded border border-[#1C2A3E] bg-[#070B12] px-2 py-0.5 font-mono-tech text-[10px] text-[#FFB020]">
-                      {item.dayTheme}
-                    </span>
-                  </div>
-
-                  <div className="mt-3 flex items-start gap-3">
-                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1C2A3E] bg-[#070B12] text-[#00E5FF]">
-                      <Icon className="h-5 w-5" />
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1C2A3E] bg-[#070B12] text-[#00E5FF]">
+                      <Icon className="h-4 w-4" />
                     </div>
                     <div>
+                      <span className="font-mono-tech text-[10px] uppercase text-[#FFB020]">
+                        {item.dayTheme}
+                      </span>
                       <h2 className="font-display text-xl font-bold text-[#E6F1FF]">
                         {item.title}
                       </h2>
-                      <p className="mt-1 font-mono-tech text-xs text-[#6E86A3]">
-                        Speaker / Lead: {item.speakerStatus}
+                      <p className="mt-0.5 font-mono-tech text-[11px] text-[#6E86A3]">
+                        {item.speakerStatus}
                       </p>
                     </div>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#9FB3CC]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#9FB3CC]">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-[#182538] pt-4">
-                  <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#6E86A3]">
-                    FOCUS_SIGNALS:
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {item.topics.map((topic) => (
-                      <span
-                        key={topic}
-                        className="rounded-md border border-[#1C2A3E] bg-[#070B12] px-2.5 py-1 font-mono-tech text-[11px] text-[#B6C8DF]"
-                      >
-                        {topic}
-                      </span>
-                    ))}
-                  </div>
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#182538] pt-3.5">
+                  {item.topics.map((topic) => (
+                    <span
+                      key={topic}
+                      className="rounded-md border border-[#1C2A3E] bg-[#070B12] px-2.5 py-1 font-mono-tech text-[11px] text-[#B6C8DF]"
+                    >
+                      {topic}
+                    </span>
+                  ))}
                 </div>
               </div>
             </ICChipCard>
@@ -168,13 +203,13 @@ export default function LecturesPage() {
       </div>
 
       {/* Bottom Link Banner */}
-      <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#1C2A3E] bg-[#0B121D] p-6 sm:flex-row sm:items-center">
+      <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#1C2A3E] bg-[#0B121D] p-5 sm:flex-row sm:items-center sm:p-6">
         <div>
           <h3 className="font-display text-lg font-bold text-[#E6F1FF]">
             Looking for exact session timings & auditorium slots?
           </h3>
           <p className="mt-1 text-sm text-[#8FA8C8]">
-            Speaker lineups and minute-by-minute timings will be published closer to the fest start.
+            Speaker lineups and minute-by-minute timings will be released nearing the fest start.
           </p>
         </div>
         <Link

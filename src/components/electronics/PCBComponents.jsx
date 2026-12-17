@@ -76,12 +76,62 @@ export function PCBTraceDivider({ label = 'TRACE_BUS // 5V_LOGIC', className = '
   );
 }
 
+export function PCBImageFrame({
+  src,
+  alt,
+  camLabel,
+  aspectClass = 'aspect-[16/10]',
+  className = '',
+}) {
+  return (
+    <div
+      className={`group relative w-full overflow-hidden rounded-lg border border-[#1C2A3E] bg-[#05080F] ${aspectClass} ${className}`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B12] via-[#070B12]/25 to-transparent"
+      />
+      {/* Corner optical brackets */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2 left-2 h-2.5 w-2.5 border-t border-l border-[#00E5FF]/70"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2 right-2 h-2.5 w-2.5 border-t border-r border-[#00E5FF]/70"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2 left-2 h-2.5 w-2.5 border-b border-l border-[#FFB020]/70"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2 right-2 h-2.5 w-2.5 border-b border-r border-[#FFB020]/70"
+      />
+      {camLabel && (
+        <span className="pointer-events-none absolute bottom-2.5 left-3 rounded border border-[#1C2A3E] bg-[#070B12]/85 px-2 py-0.5 font-mono-tech text-[10px] tracking-wider text-[#00E5FF] backdrop-blur-sm">
+          {camLabel}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export function ICChipCard({
   code,
   accent = 'cyan',
   children,
   className = '',
   showPins = true,
+  image,
+  imageAlt = '',
+  camLabel,
 }) {
   const palette = ACCENT_MAP[accent] || ACCENT_MAP.cyan;
 
@@ -103,7 +153,7 @@ export function ICChipCard({
 
       <SpotlightCard
         spotlightColor={palette.spotlight}
-        className={`h-full p-5 sm:p-6 ${palette.border}`}
+        className={`h-full p-4 sm:p-5 ${palette.border}`}
       >
         {/* PCB corner solder pads */}
         <span
@@ -132,6 +182,15 @@ export function ICChipCard({
               {code}
             </span>
           </div>
+        )}
+
+        {image && (
+          <PCBImageFrame
+            src={image}
+            alt={imageAlt}
+            camLabel={camLabel}
+            className="mb-4"
+          />
         )}
 
         {children}
@@ -168,7 +227,7 @@ export function OscilloscopeWidget({ className = '' }) {
     const draw = () => {
       const parent = canvas.parentElement;
       const w = parent ? parent.clientWidth : 340;
-      const h = 112;
+      const h = 104;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
@@ -189,7 +248,7 @@ export function OscilloscopeWidget({ className = '' }) {
         ctx.lineTo(x, h);
         ctx.stroke();
       }
-      for (let y = 0; y <= h; y += 28) {
+      for (let y = 0; y <= h; y += 26) {
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
@@ -214,14 +273,13 @@ export function OscilloscopeWidget({ className = '' }) {
         const t = (x / w) * Math.PI * 6 + phase;
         let yVal = 0;
         if (mode === 'sine') {
-          yVal = Math.sin(t) * 32;
+          yVal = Math.sin(t) * 28;
         } else if (mode === 'square') {
-          yVal = Math.sin(t) >= 0 ? 30 : -30;
+          yVal = Math.sin(t) >= 0 ? 28 : -28;
         } else {
-          // PWM modulated industrial drive wave
           const duty = 0.5 + 0.35 * Math.sin(t * 0.25);
           const frac = ((t / (Math.PI * 2)) % 1 + 1) % 1;
-          yVal = frac < duty ? 30 : -30;
+          yVal = frac < duty ? 28 : -28;
         }
         const y = h / 2 - yVal;
         if (x === 0) ctx.moveTo(x, y);
@@ -237,7 +295,7 @@ export function OscilloscopeWidget({ className = '' }) {
       ctx.shadowColor = '#FFB020';
       for (let x = 0; x < w; x++) {
         const t = (x / w) * Math.PI * 3 - phase * 0.6;
-        const y = h / 2 - Math.cos(t) * 20;
+        const y = h / 2 - Math.cos(t) * 18;
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -254,13 +312,13 @@ export function OscilloscopeWidget({ className = '' }) {
 
   return (
     <div
-      className={`rounded-xl border border-[#1C2A3E] bg-[#080E18]/95 p-3.5 sm:p-4 shadow-lg ${className}`}
+      className={`rounded-xl border border-[#1C2A3E] bg-[#080E18]/95 p-3 sm:p-3.5 shadow-lg ${className}`}
     >
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 font-mono-tech text-[11px] text-[#8FA8C8]">
           <span className="h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]" />
-          <span>DSO // CH1: {mode.toUpperCase()}</span>
-          <span className="text-[#FFB020]">CH2: CARRIER</span>
+          <span>DSO // {mode.toUpperCase()}</span>
+          <span className="text-[#FFB020]">CH2</span>
         </div>
         <div className="flex items-center gap-1 rounded-md border border-[#1C2A3E] bg-[#060A10] p-0.5 font-mono-tech text-[10px]">
           {['pwm', 'sine', 'square'].map((m) => (
@@ -281,12 +339,12 @@ export function OscilloscopeWidget({ className = '' }) {
       </div>
 
       <div className="relative overflow-hidden rounded-lg border border-[#162336] bg-[#05080F]">
-        <canvas ref={canvasRef} className="block w-full h-[112px]" />
+        <canvas ref={canvasRef} className="block w-full h-[104px]" />
       </div>
 
-      <div className="mt-2.5 flex items-center justify-between font-mono-tech text-[10px] text-[#6E86A3]">
-        <span>Vpp: 24.0V // f: 50.0 kHz</span>
-        <span>IEEE IES LAB TELEMETRY</span>
+      <div className="mt-2 flex items-center justify-between font-mono-tech text-[10px] text-[#6E86A3]">
+        <span>24.0Vpp // 50kHz</span>
+        <span>IEEE IES LAB</span>
       </div>
     </div>
   );
@@ -301,11 +359,11 @@ export function SevenSegmentMetric({ value, label, sublabel, accent = 'cyan' }) 
         : 'text-[#00E5FF]';
 
   return (
-    <div className="ic-chamfer-sm relative border border-[#1C2A3E] bg-[#0A111C]/90 px-4 py-3.5">
+    <div className="ic-chamfer-sm relative border border-[#1C2A3E] bg-[#0A111C]/90 px-3.5 py-3">
       <div className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${colorClass}`}>
         {value}
       </div>
-      <div className="mt-0.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#E6F1FF]">
+      <div className="mt-0.5 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#E6F1FF]">
         {label}
       </div>
       {sublabel && (
